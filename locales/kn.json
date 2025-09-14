@@ -1,0 +1,79 @@
+{
+  "app": {
+    "title": "ರೈತ ಅಪ್ಲಿಕೇಶನ್",
+    "subtitle": "ಆಫ್ಲೈನ್-ಮೊದಲ ಕೃಷಿ ನಿರ್ವಹಣೆ"
+  },
+  "navigation": {
+    "dashboard": "ಡ್ಯಾಶ್‌ಬೋರ್ಡ್",
+    "events": "ಕೃಷಿ ಘಟನೆಗಳು",
+    "alerts": "ಎಚ್ಚರಿಕೆಗಳು",
+    "weather": "ಹವಾಮಾನ",
+    "map": "ಕೃಷಿ ನಕ್ಷೆ",
+    "settings": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು"
+  },
+  "dashboard": {
+    "welcome": "ಮತ್ತೆ ಸ್ವಾಗತ!",
+    "recentEvents": "ಇತ್ತೀಚಿನ ಕೃಷಿ ಘಟನೆಗಳು",
+    "syncStatus": "ಸಿಂಕ್ ಸ್ಥಿತಿ",
+    "quickActions": "ತ್ವರಿತ ಕ್ರಿಯೆಗಳು"
+  },
+  "events": {
+    "title": "ಕೃಷಿ ಘಟನೆಗಳು",
+    "addEvent": "ಹೊಸ ಘಟನೆಯನ್ನು ಸೇರಿಸಿ",
+    "eventType": "ಘಟನೆಯ ಪ್ರಕಾರ",
+    "date": "ದಿನಾಂಕ",
+    "description": "ವಿವರಣೆ",
+    "location": "ಸ್ಥಳ",
+    "save": "ಘಟನೆಯನ್ನು ಉಳಿಸಿ",
+    "types": {
+      "sowing": "ಬಿತ್ತನೆ",
+      "irrigation": "ನೀರಾವರಿ",
+      "pestSighting": "ಕೀಟದ ನೋಟ",
+      "harvest": "ಕೊಯ್ಲು",
+      "fertilization": "ಗೊಬ್ಬರ",
+      "pruning": "ಕತ್ತರಿಸುವಿಕೆ",
+      "other": "ಇತರೆ"
+    }
+  },
+  "sync": {
+    "online": "ಆನ್‌ಲೈನ್",
+    "offline": "ಆಫ್‌ಲೈನ್",
+    "syncing": "ಸಿಂಕ್ ಮಾಡುತ್ತಿದೆ...",
+    "lastSync": "ಕೊನೆಯ ಸಿಂಕ್: {{time}}",
+    "pendingChanges": "{{count}} ಬಾಕಿ ಬದಲಾವಣೆಗಳು",
+    "syncNow": "ಈಗ ಸಿಂಕ್ ಮಾಡಿ"
+  },
+  "alerts": {
+    "title": "AI ಎಚ್ಚರಿಕೆಗಳು",
+    "cropHealth": "ಬೆಳೆ ಆರೋಗ್ಯ",
+    "droughtRisk": "ಬರಗಾಲ ಅಪಾಯ",
+    "pestAlert": "ಕೀಟ ಎಚ್ಚರಿಕೆ",
+    "weatherAlert": "ಹವಾಮಾನ ಎಚ್ಚರಿಕೆ",
+    "noAlerts": "ಈ ಸಮಯದಲ್ಲಿ ಎಚ್ಚರಿಕೆಗಳು ಇಲ್ಲ"
+  },
+  "weather": {
+    "title": "ಹವಾಮಾನ",
+    "current": "ಪ್ರಸ್ತುತ ಹವಾಮಾನ",
+    "temperature": "ತಾಪಮಾನ",
+    "humidity": "ಆರ್ದ್ರತೆ",
+    "windSpeed": "ಗಾಳಿಯ ವೇಗ",
+    "precipitation": "ಮಳೆ",
+    "forecast": "3-ದಿನದ ಮುನ್ಸೂಚನೆ"
+  },
+  "language": {
+    "select": "ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+    "english": "English",
+    "tamil": "தமிழ்",
+    "kannada": "ಕನ್ನಡ"
+  },
+  "common": {
+    "save": "ಉಳಿಸಿ",
+    "cancel": "ರದ್ದುಗೊಳಿಸಿ",
+    "delete": "ಅಳಿಸಿ",
+    "edit": "ಸಂಪಾದಿಸಿ",
+    "loading": "ಲೋಡ್ ಆಗುತ್ತಿದೆ...",
+    "error": "ದೋಷ",
+    "success": "ಯಶಸ್ಸು",
+    "retry": "ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ"
+  }
+}

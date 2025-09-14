@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmer App - Offline Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .status-bar {
+            background: #f8f9fa;
+            padding: 15px 30px;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #28a745;
+        }
+
+        .main-content {
+            padding: 30px;
+        }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .tab {
+            padding: 15px 25px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 1rem;
+            color: #6c757d;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tab.active {
+            color: #4CAF50;
+            border-bottom-color: #4CAF50;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+
+        .btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #45a049;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .events-list {
+            margin-top: 20px;
+        }
+
+        .event-card {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 15px;
+            transition: transform 0.2s ease;
+        }
+
+        .event-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .event-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .event-type {
+            background: #4CAF50;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .event-date {
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+
+        .event-description {
+            color: #333;
+            line-height: 1.5;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .alert {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .alert.warning {
+            background: #f8d7da;
+            border-color: #f5c6cb;
+            color: #721c24;
+        }
+
+        .alert.success {
+            background: #d4edda;
+            border-color: #c3e6cb;
+            color: #155724;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+            
+            .tabs {
+                flex-wrap: wrap;
+            }
+            
+            .tab {
+                flex: 1;
+                min-width: 120px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌾 Farmer App</h1>
+            <p>Offline-First Farm Management System</p>
+        </div>
+
+        <div class="status-bar">
+            <div class="status">
+                <div class="status-indicator"></div>
+                <span>Online Mode (Demo)</span>
+            </div>
+            <div class="status">
+                <span>Last Sync: Just now</span>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="tabs">
+                <button class="tab active" onclick="switchTab('dashboard')">Dashboard</button>
+                <button class="tab" onclick="switchTab('events')">Farm Events</button>
+                <button class="tab" onclick="switchTab('alerts')">Alerts</button>
+                <button class="tab" onclick="switchTab('settings')">Settings</button>
+            </div>
+
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalEvents">0</div>
+                        <div class="stat-label">Total Events</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="thisWeek">0</div>
+                        <div class="stat-label">This Week</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="pendingSync">0</div>
+                        <div class="stat-label">Pending Sync</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="farmHealth">85%</div>
+                        <div class="stat-label">Farm Health</div>
+                    </div>
+                </div>
+
+                <div class="alert success">
+                    <strong>✅ System Status:</strong> All systems operational. Weather data updated 5 minutes ago.
+                </div>
+
+                <div class="alert">
+                    <strong>🌤️ Weather Alert:</strong> Light rain expected in the next 2 hours. Consider covering sensitive crops.
+                </div>
+
+                <h3>Recent Farm Events</h3>
+                <div class="events-list" id="recentEvents">
+                    <!-- Events will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Farm Events Tab -->
+            <div id="events" class="tab-content">
+                <h3>Add New Farm Event</h3>
+                <form id="farmEventForm">
+                    <div class="form-group">
+                        <label for="eventType">Event Type</label>
+                        <select id="eventType" required>
+                            <option value="">Select event type</option>
+                            <option value="sowing">🌱 Sowing</option>
+                            <option value="irrigation">💧 Irrigation</option>
+                            <option value="pestSighting">🐛 Pest Sighting</option>
+                            <option value="harvest">🌾 Harvest</option>
+                            <option value="fertilization">🌿 Fertilization</option>
+                            <option value="pruning">✂️ Pruning</option>
+                            <option value="other">📝 Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventDate">Date</label>
+                        <input type="date" id="eventDate" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventDescription">Description</label>
+                        <textarea id="eventDescription" rows="3" placeholder="Describe the farm event..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="eventLocation">Location (Optional)</label>
+                        <input type="text" id="eventLocation" placeholder="e.g., Field A, Plot 3">
+                    </div>
+
+                    <button type="submit" class="btn">Add Farm Event</button>
+                </form>
+
+                <h3>All Farm Events</h3>
+                <div class="events-list" id="allEvents">
+                    <!-- Events will be populated by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Alerts Tab -->
+            <div id="alerts" class="tab-content">
+                <h3>Farm Alerts & Notifications</h3>
+                
+                <div class="alert warning">
+                    <strong>⚠️ Pest Alert:</strong> Aphid infestation detected in Field B. Consider immediate treatment.
+                </div>
+
+                <div class="alert">
+                    <strong>💧 Irrigation Reminder:</strong> Field C needs watering. Last irrigation was 3 days ago.
+                </div>
+
+                <div class="alert success">
+                    <strong>✅ Harvest Ready:</strong> Tomatoes in Field A are ready for harvest.
+                </div>
+
+                <div class="alert">
+                    <strong>🌡️ Temperature Alert:</strong> Frost warning for tonight. Cover sensitive plants.
+                </div>
+
+                <div class="alert">
+                    <strong>📊 Soil Analysis:</strong> Soil pH levels are optimal. Continue current fertilization schedule.
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div id="settings" class="tab-content">
+                <h3>App Settings</h3>
+                
+                <div class="form-group">
+                    <label for="language">Language</label>
+                    <select id="language">
+                        <option value="en">English</option>
+                        <option value="ta">தமிழ் (Tamil)</option>
+                        <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="syncInterval">Sync Interval</label>
+                    <select id="syncInterval">
+                        <option value="300000">5 minutes</option>
+                        <option value="600000">10 minutes</option>
+                        <option value="1800000">30 minutes</option>
+                        <option value="3600000">1 hour</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="offlineMode" checked> 
+                        Enable Offline Mode
+                    </label>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="notifications" checked> 
+                        Enable Notifications
+                    </label>
+                </div>
+
+                <button class="btn" onclick="saveSettings()">Save Settings</button>
+                <button class="btn btn-secondary" onclick="clearData()">Clear All Data</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample data
+        let farmEvents = [
+            {
+                id: 1,
+                type: 'sowing',
+                date: '2024-01-15',
+                description: 'Planted tomato seeds in Field A',
+                location: 'Field A'
+            },
+            {
+                id: 2,
+                type: 'irrigation',
+                date: '2024-01-16',
+                description: 'Watered all fields with sprinkler system',
+                location: 'All Fields'
+            },
+            {
+                id: 3,
+                type: 'pestSighting',
+                date: '2024-01-17',
+                description: 'Found aphids on lettuce plants',
+                location: 'Field B'
+            }
+        ];
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set today's date as default
+            document.getElementById('eventDate').value = new Date().toISOString().split('T')[0];
+            
+            // Load events
+            loadEvents();
+            updateStats();
+            
+            // Set up form submission
+            document.getElementById('farmEventForm').addEventListener('submit', addFarmEvent);
+        });
+
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+
+        function addFarmEvent(e) {
+            e.preventDefault();
+            
+            const eventType = document.getElementById('eventType').value;
+            const eventDate = document.getElementById('eventDate').value;
+            const eventDescription = document.getElementById('eventDescription').value;
+            const eventLocation = document.getElementById('eventLocation').value;
+            
+            const newEvent = {
+                id: Date.now(),
+                type: eventType,
+                date: eventDate,
+                description: eventDescription,
+                location: eventLocation
+            };
+            
+            farmEvents.unshift(newEvent);
+            loadEvents();
+            updateStats();
+            
+            // Reset form
+            document.getElementById('farmEventForm').reset();
+            document.getElementById('eventDate').value = new Date().toISOString().split('T')[0];
+            
+            // Show success message
+            alert('Farm event added successfully!');
+        }
+
+        function loadEvents() {
+            const recentEventsContainer = document.getElementById('recentEvents');
+            const allEventsContainer = document.getElementById('allEvents');
+            
+            // Show recent events (last 3)
+            const recentEvents = farmEvents.slice(0, 3);
+            recentEventsContainer.innerHTML = recentEvents.map(event => createEventCard(event)).join('');
+            
+            // Show all events
+            allEventsContainer.innerHTML = farmEvents.map(event => createEventCard(event)).join('');
+        }
+
+        function createEventCard(event) {
+            const typeLabels = {
+                'sowing': '🌱 Sowing',
+                'irrigation': '💧 Irrigation',
+                'pestSighting': '🐛 Pest Sighting',
+                'harvest': '🌾 Harvest',
+                'fertilization': '🌿 Fertilization',
+                'pruning': '✂️ Pruning',
+                'other': '📝 Other'
+            };
+            
+            return `
+                <div class="event-card">
+                    <div class="event-header">
+                        <span class="event-type">${typeLabels[event.type] || '📝 Other'}</span>
+                        <span class="event-date">${new Date(event.date).toLocaleDateString()}</span>
+                    </div>
+                    <div class="event-description">${event.description}</div>
+                    ${event.location ? `<div style="margin-top: 8px; color: #6c757d; font-size: 0.9rem;">📍 ${event.location}</div>` : ''}
+                </div>
+            `;
+        }
+
+        function updateStats() {
+            document.getElementById('totalEvents').textContent = farmEvents.length;
+            
+            // Calculate this week's events
+            const oneWeekAgo = new Date();
+            oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
+            const thisWeekEvents = farmEvents.filter(event => new Date(event.date) >= oneWeekAgo);
+            document.getElementById('thisWeek').textContent = thisWeekEvents.length;
+            
+            // Simulate pending sync (random number)
+            document.getElementById('pendingSync').textContent = Math.floor(Math.random() * 5);
+        }
+
+        function saveSettings() {
+            alert('Settings saved successfully!');
+        }
+
+        function clearData() {
+            if (confirm('Are you sure you want to clear all data? This action cannot be undone.')) {
+                farmEvents = [];
+                loadEvents();
+                updateStats();
+                alert('All data cleared!');
+            }
+        }
+
+        // Simulate real-time updates
+        setInterval(() => {
+            updateStats();
+        }, 30000); // Update every 30 seconds
+    </script>
+</body>
+</html>

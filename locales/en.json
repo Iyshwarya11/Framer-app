@@ -1,0 +1,79 @@
+{
+  "app": {
+    "title": "Farmer App",
+    "subtitle": "Offline-First Farm Management"
+  },
+  "navigation": {
+    "dashboard": "Dashboard",
+    "events": "Farm Events",
+    "alerts": "Alerts",
+    "weather": "Weather",
+    "map": "Farm Map",
+    "settings": "Settings"
+  },
+  "dashboard": {
+    "welcome": "Welcome back!",
+    "recentEvents": "Recent Farm Events",
+    "syncStatus": "Sync Status",
+    "quickActions": "Quick Actions"
+  },
+  "events": {
+    "title": "Farm Events",
+    "addEvent": "Add New Event",
+    "eventType": "Event Type",
+    "date": "Date",
+    "description": "Description",
+    "location": "Location",
+    "save": "Save Event",
+    "types": {
+      "sowing": "Sowing",
+      "irrigation": "Irrigation",
+      "pestSighting": "Pest Sighting",
+      "harvest": "Harvest",
+      "fertilization": "Fertilization",
+      "pruning": "Pruning",
+      "other": "Other"
+    }
+  },
+  "sync": {
+    "online": "Online",
+    "offline": "Offline",
+    "syncing": "Syncing...",
+    "lastSync": "Last sync: {{time}}",
+    "pendingChanges": "{{count}} pending changes",
+    "syncNow": "Sync Now"
+  },
+  "alerts": {
+    "title": "AI Alerts",
+    "cropHealth": "Crop Health",
+    "droughtRisk": "Drought Risk",
+    "pestAlert": "Pest Alert",
+    "weatherAlert": "Weather Alert",
+    "noAlerts": "No alerts at this time"
+  },
+  "weather": {
+    "title": "Weather",
+    "current": "Current Weather",
+    "temperature": "Temperature",
+    "humidity": "Humidity",
+    "windSpeed": "Wind Speed",
+    "precipitation": "Precipitation",
+    "forecast": "3-Day Forecast"
+  },
+  "language": {
+    "select": "Select Language",
+    "english": "English",
+    "tamil": "தமிழ்",
+    "kannada": "ಕನ್ನಡ"
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "retry": "Retry"
+  }
+}
